@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐾 우리 강아지 놀이 타입 테스트</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8F0;
+    --brown: #6B3F2A;
+    --orange: #FF7043;
+    --yellow: #FFD54F;
+    --green: #66BB6A;
+    --blue: #42A5F5;
+    --pink: #EC407A;
+    --purple: #AB47BC;
+    --card-bg: #FFFFFF;
+    --shadow: 0 8px 32px rgba(107,63,42,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Nanum Gothic', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(255,112,67,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(255,213,79,0.12) 0%, transparent 50%);
+  }
+
+  .container {
+    max-width: 560px;
+    width: 100%;
+  }
+
+  /* INTRO */
+  .intro-screen {
+    text-align: center;
+    animation: fadeUp 0.6s ease;
+  }
+
+  .intro-paw {
+    font-size: 72px;
+    display: block;
+    animation: bounce 1.4s ease infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .intro-screen h1 {
+    font-family: 'Jua', sans-serif;
+    font-size: 2rem;
+    color: var(--brown);
+    margin: 16px 0 8px;
+    line-height: 1.3;
+  }
+
+  .intro-screen p {
+    color: #8D6E63;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .start-btn {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    border-radius: 50px;
+    font-family: 'Jua', sans-serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(255,112,67,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .start-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(255,112,67,0.5);
+  }
+
+  /* QUIZ */
+  .quiz-screen { animation: fadeUp 0.4s ease; }
+
+  .progress-bar-wrap {
+    background: #EDD5C8;
+    border-radius: 99px;
+    height: 8px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    background: linear-gradient(90deg, var(--orange), var(--yellow));
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  .q-counter {
+    font-family: 'Jua', sans-serif;
+    color: #BC8060;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+  }
+
+  .q-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 32px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  .q-emoji { font-size: 48px; display: block; margin-bottom: 12px; }
+
+  .q-text {
+    font-family: 'Jua', sans-serif;
+    font-size: 1.25rem;
+    color: var(--brown);
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 12px; }
+
+  .option-btn {
+    background: var(--cream);
+    border: 2px solid #EADBCF;
+    border-radius: 16px;
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'Nanum Gothic', sans-serif;
+    font-size: 0.95rem;
+    color: #5D4037;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .option-btn:hover {
+    border-color: var(--orange);
+    background: #FFF3EC;
+    transform: translateX(4px);
+  }
+  .option-btn .opt-emoji { font-size: 24px; flex-shrink: 0; }
+
+  /* RESULT */
+  .result-screen { animation: fadeUp 0.5s ease; }
+
+  .result-card {
+    background: var(--card-bg);
+    border-radius: 28px;
+    padding: 36px 28px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    opacity: 0.12;
+  }
+
+  .result-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 99px;
+    font-family: 'Jua', sans-serif;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    color: white;
+  }
+
+  .result-icon { font-size: 80px; display: block; margin: 8px 0 16px; animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275); }
+  @keyframes popIn {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+
+  .result-type {
+    font-family: 'Jua', sans-serif;
+    font-size: 1.8rem;
+    color: var(--brown);
+    margin-bottom: 8px;
+  }
+
+  .result-desc {
+    color: #795548;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .toy-section {
+    background: #FFF8F0;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .toy-section h3 {
+    font-family: 'Jua', sans-serif;
+    color: var(--brown);
+    font-size: 1rem;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .toy-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .toy-item {
+    background: white;
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1.5px solid #EDD5C8;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .toy-item:hover {
+    border-color: var(--orange);
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(255,112,67,0.15);
+  }
+  .toy-emoji { font-size: 28px; }
+  .toy-info { flex: 1; }
+  .toy-name { font-weight: 700; color: #4E342E; font-size: 0.92rem; }
+  .toy-sub { color: #A1887F; font-size: 0.8rem; margin-top: 2px; }
+  .toy-arrow { color: var(--orange); font-size: 1.1rem; }
+
+  .retry-btn {
+    background: transparent;
+    border: 2px solid var(--orange);
+    color: var(--orange);
+    padding: 12px 36px;
+    border-radius: 50px;
+    font-family: 'Jua', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .retry-btn:hover {
+    background: var(--orange);
+    color: white;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hidden { display: none !important; }
+
+  .share-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .share-btn {
+    background: #FEE500;
+    color: #3B1E08;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-family: 'Jua', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .share-btn:hover { opacity: 0.85; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="intro-screen" id="introScreen">
+    <span class="intro-paw">🐾</span>
+    <h1>우리 강아지<br>놀이 타입은?</h1>
+    <p>5가지 질문으로 알아보는<br>우리 아이만의 놀이 스타일 ✨<br>딱 맞는 장난감도 추천해드려요!</p>
+    <button class="start-btn" onclick="startQuiz()">테스트 시작하기 🐶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-screen hidden" id="quizScreen">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="q-counter" id="qCounter">1 / 5</div>
+    <div class="q-card">
+      <span class="q-emoji" id="qEmoji"></span>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsWrap"></div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-screen hidden" id="resultScreen"></div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    emoji: "🌳",
+    text: "산책 중 강아지가 주로 하는 행동은?",
+    options: [
+      { emoji: "👃", text: "풀숲에 코를 박고 냄새 탐구", score: { nose: 3 } },
+      { emoji: "🏃", text: "앞만 보고 씩씩하게 달린다", score: { active: 3 } },
+      { emoji: "👀", text: "두리번거리며 주변을 살핀다", score: { smart: 3 } },
+      { emoji: "🐕", text: "다른 강아지한테 달려간다", score: { social: 3 } },
+    ]
+  },
+  {
+    emoji: "🧸",
+    text: "장난감을 주면 제일 먼저 하는 행동은?",
+    options: [
+      { emoji: "🦷", text: "바로 물고 뜯기 시작한다", score: { chew: 3 } },
+      { emoji: "🏃", text: "물고 집 안을 뛰어다닌다", score: { active: 2, social: 1 } },
+      { emoji: "🔍", text: "냄새부터 맡으며 꼼꼼히 살핀다", score: { nose: 2, smart: 1 } },
+      { emoji: "💤", text: "잠깐 보다가 금방 흥미 잃는다", score: { smart: 2 } },
+    ]
+  },
+  {
+    emoji: "🎯",
+    text: "보호자와 노는 걸 가장 좋아하는 방식은?",
+    options: [
+      { emoji: "🪢", text: "줄다리기 (터그놀이)", score: { chew: 2, active: 1 } },
+      { emoji: "🎾", text: "공 던지면 가져오기", score: { active: 3 } },
+      { emoji: "🙈", text: "숨겨놓은 간식 찾기", score: { nose: 2, smart: 1 } },
+      { emoji: "🤗", text: "그냥 옆에서 쓰다듬기", score: { social: 3 } },
+    ]
+  },
+  {
+    emoji: "🍖",
+    text: "간식을 줄 때 강아지 반응은?",
+    options: [
+      { emoji: "⚡", text: "번개처럼 낚아채 빨리 먹는다", score: { active: 2, chew: 1 } },
+      { emoji: "🧩", text: "퍼즐 같은 데 숨겨줘야 신나한다", score: { smart: 3, nose: 1 } },
+      { emoji: "👑", text: "물고 가서 혼자 먹는다", score: { chew: 2 } },
+      { emoji: "🥺", text: "눈 맞추며 애교 부리다가 먹는다", score: { social: 3 } },
+    ]
+  },
+  {
+    emoji: "😴",
+    text: "혼자 있을 때 주로 어떤 모습인가요?",
+    options: [
+      { emoji: "💤", text: "조용히 자거나 쉰다", score: { social: 2 } },
+      { emoji: "🪃", text: "혼자 장난감 물고 논다", score: { active: 2, chew: 1 } },
+      { emoji: "🔎", text: "집 안을 이리저리 탐색한다", score: { nose: 2, smart: 1 } },
+      { emoji: "😣", text: "문 앞에서 기다리거나 칭얼댄다", score: { social: 3 } },
+    ]
+  }
+];
+
+const results = {
+  nose: {
+    badge: "탐정형",
+    badgeColor: "#4CAF50",
+    icon: "🔍",
+    type: "코로 세상을 읽는 탐정",
+    desc: "우리 아이는 냄새로 세상을 탐험하는 타입이에요! 풍부한 후각을 사용하는 놀이에서 진정한 행복을 느낀답니다. 산책 중 코 박고 냄새 맡는 건 정보 수집 중이니 기다려주세요 🐽",
+    toys: [
+      { emoji: "🟫", name: "노즈워크 매트", sub: "후각 자극 No.1 아이템", link: "#" },
+      { emoji: "🎲", name: "간식 숨기기 퍼즐박스", sub: "찾는 재미가 두 배!", link: "#" },
+      { emoji: "🧺", name: "스나파 후각 탐색 장난감", sub: "냄새 추적 전용", link: "#" },
+    ]
+  },
+  active: {
+    badge: "사냥꾼형",
+    badgeColor: "#FF7043",
+    icon: "🏹",
+    type: "달리고 쫓는 에너자이저",
+    desc: "우리 아이는 움직임에 반응하는 천생 사냥꾼이에요! 던지고 쫓고 물고 오는 놀이에서 최고의 만족감을 느낀답니다. 에너지 발산을 충분히 해줘야 진정한 행복견이 돼요 🏃",
+    toys: [
+      { emoji: "🎾", name: "자동 공 발사기", sub: "혼자서도 신나게!", link: "#" },
+      { emoji: "🪃", name: "부메랑 패치 토이", sub: "던지고 물어오기 최적화", link: "#" },
+      { emoji: "🦅", name: "패더완드 낚싯대", sub: "움직임 반응 본능 자극", link: "#" },
+    ]
+  },
+  chew: {
+    badge: "파괴자형",
+    badgeColor: "#8D6E63",
+    icon: "🦷",
+    type: "뜯고 씹는 것이 행복",
+    desc: "우리 아이는 입으로 세상을 탐험하는 타입이에요! 씹고 뜯는 행위가 스트레스 해소의 핵심이랍니다. 내구성 좋은 장난감을 주면 하루 종일 행복해요 😤",
+    toys: [
+      { emoji: "🦴", name: "KONG 클래식", sub: "씹어도 끄떡없는 천하장사", link: "#" },
+      { emoji: "🪢", name: "터그 로프 장난감", sub: "줄다리기로 스트레스 해소", link: "#" },
+      { emoji: "🧊", name: "냉동 간식 몰드", sub: "씹는 재미 + 간식 = 완벽", link: "#" },
+    ]
+  },
+  smart: {
+    badge: "천재형",
+    badgeColor: "#AB47BC",
+    icon: "🧠",
+    type: "뇌를 써야 만족하는 천재",
+    desc: "우리 아이는 지적 자극을 원하는 영리한 타입이에요! 단순한 장난감보다 생각하게 만드는 퍼즐이나 훈련에서 진정한 보람을 느낀답니다. 칭찬과 함께라면 뭐든 배워요 🎓",
+    toys: [
+      { emoji: "🧩", name: "레벨3 슬라이딩 퍼즐", sub: "생각하는 강아지를 위한 도전", link: "#" },
+      { emoji: "🎯", name: "트릭 트레이닝 간식파우치", sub: "훈련의 즐거움을 더하다", link: "#" },
+      { emoji: "📦", name: "리워드 박스 인터렉티브", sub: "문제 풀면 간식이 팡!", link: "#" },
+    ]
+  },
+  social: {
+    badge: "애교쟁이형",
+    badgeColor: "#EC407A",
+    icon: "💕",
+    type: "함께라면 뭐든 좋아!",
+    desc: "우리 아이에게 최고의 장난감은 바로 '보호자'예요! 혼자 노는 것보다 함께 놀 때 훨씬 더 행복하고 신나한답니다. 같이 하는 놀이라면 무엇이든 즐길 준비가 돼 있어요 🥰",
+    toys: [
+      { emoji: "🤝", name: "2인용 터그 글러브", sub: "손에 끼고 함께 노는 장갑", link: "#" },
+      { emoji: "🎪", name: "애견 어질리티 세트", sub: "함께 도전하는 장애물 코스", link: "#" },
+      { emoji: "📸", name: "강아지 간식 학습 클리커", sub: "소통하며 배우는 즐거움", link: "#" },
+    ]
+  }
+};
+
+let scores = { nose: 0, active: 0, chew: 0, smart: 0, social: 0 };
+let currentQ = 0;
+
+function startQuiz() {
+  document.getElementById('introScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  scores = { nose: 0, active: 0, chew: 0, smart: 0, social: 0 };
+  currentQ = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('qCounter').textContent = `${currentQ + 1} / ${questions.length}`;
+  document.getElementById('progressBar').style.width = `${(currentQ / questions.length) * 100}%`;
+  document.getElementById('qEmoji').textContent = q.emoji;
+  document.getElementById('qText').textContent = q.text;
+
+  const wrap = document.getElementById('optionsWrap');
+  wrap.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-emoji">${opt.emoji}</span><span>${opt.text}</span>`;
+    btn.onclick = () => selectOption(opt.score);
+    btn.style.animationDelay = `${i * 0.07}s`;
+    wrap.appendChild(btn);
+  });
+}
+
+function selectOption(score) {
+  Object.entries(score).forEach(([k, v]) => scores[k] += v);
+  currentQ++;
+  if (currentQ < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  const topType = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  const r = results[topType];
+  
+  document.getElementById('quizScreen').classList.add('hidden');
+  const screen = document.getElementById('resultScreen');
+  screen.classList.remove('hidden');
+  
+  screen.innerHTML = `
+    <div class="result-card">
+      <span class="result-badge" style="background:${r.badgeColor}">${r.badge}</span>
+      <span class="result-icon">${r.icon}</span>
+      <div class="result-type">${r.type}</div>
+      <div class="result-desc">${r.desc}</div>
+      
+      <div class="toy-section">
+        <h3>🎁 이런 장난감 어때요?</h3>
+        <div class="toy-list">
+          ${r.toys.map(t => `
+            <a class="toy-item" href="${t.link}">
+              <span class="toy-emoji">${t.emoji}</span>
+              <div class="toy-info">
+                <div class="toy-name">${t.name}</div>
+                <div class="toy-sub">${t.sub}</div>
+              </div>
+              <span class="toy-arrow">›</span>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="share-row">
+        <button class="share-btn" onclick="alert('공유 기능 연동 예정!')">카카오톡 공유 💬</button>
+      </div>
+      
+      <button class="retry-btn" onclick="retryQuiz()">다시 테스트하기</button>
+    </div>
+  `;
+}
+
+function retryQuiz() {
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('introScreen').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
